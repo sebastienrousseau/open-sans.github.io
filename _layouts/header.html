@@ -1,0 +1,52 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="/" rel="home">
+      <img class="brand-logo" src="https://cloudcdn.pro/open-sans/v1/logos/open-sans.png" alt="{{label_home}}" width="32" height="32" />
+      <span class="brand-word" aria-hidden="true">Open<span class="brand-dot"> Sans</span></span>
+    </a>
+
+    <!-- Always present; skeletonic hides it from 64em up. -->
+    <button
+      class="topbar-toggle"
+      id="navToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >
+      <span class="visually-hidden">{{label_menu}}</span>
+      <span class="topbar-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="topbar-panel" id="navMenu">
+      <nav class="topbar-nav" aria-label="{{label_nav}}">
+        <!-- Each specimen is labelled in its own script and language. -->
+        <ul class="topbar-links">
+          <li>
+            <a class="topbar-link" href="/" hreflang="en" lang="en" dir="ltr" {{#if nav_latin}}aria-current="page"{{/if}}>Latin</a>
+          </li>
+          <li>
+            <a class="topbar-link" href="/hebrew/" hreflang="he" lang="he" dir="rtl" {{#if nav_hebrew}}aria-current="page"{{/if}}>עברית</a>
+          </li>
+          <li>
+            <a class="topbar-link" href="https://github.com/sebastienrousseau/open-sans.github.io">GitHub</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Icon swapped by CSS on [data-theme]; no scripted relabelling. -->
+        <button
+          class="theme-toggle"
+          id="mode-toggle"
+          type="button"
+          data-label-light="{{label_theme_light}}"
+          data-label-dark="{{label_theme_dark}}"
+        >
+          <span class="visually-hidden">{{label_theme}}</span>
+          <span class="visually-hidden" id="mode-state" data-label-system="{{label_theme_system}}">{{label_theme_system}}</span>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

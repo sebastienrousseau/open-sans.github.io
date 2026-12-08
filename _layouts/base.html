@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- `no-js` is removed by theme-init.js. Until then, and forever if
+     scripting is unavailable, the stylesheet uses it to keep every
+     JavaScript-dependent affordance in a usable state. -->
+<html lang="{{language}}" dir="{{dir}}" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>{{title}}</title>
+
+    <!-- Same-origin policy, fonts included: the typefaces are served
+         from this origin. Images are the one exception: every image the
+         site shows is served from cloudcdn.pro. The site has no form. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               base-uri 'none';
+               object-src 'none';
+               script-src 'self';
+               style-src 'self';
+               img-src 'self' data: https://cloudcdn.pro;
+               font-src 'self';
+               connect-src 'self';
+               manifest-src 'self';
+               form-action 'self'"
+    />
+
+    {{!primary}}
+    {{!opengraph}}
+    {{!twitter}}
+    {{!apple}}
+    {{!microsoft}}
+
+    <!-- Absolute URLs on cloudcdn.pro: Open Graph consumers do not
+         resolve relative paths, and no image is served from this origin. -->
+    <meta property="og:image" content="https://cloudcdn.pro/open-sans/v1/og/open-sans.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{title}}" />
+    <meta name="twitter:image" content="https://cloudcdn.pro/open-sans/v1/og/open-sans.png" />
+
+    <link rel="canonical" href="{{permalink}}" />
+
+    <link rel="alternate" type="application/rss+xml" title="Open Sans - RSS" href="{{site_path}}rss.xml" />
+    <link rel="manifest" href="{{site_path}}manifest.json" />
+    <link rel="icon" href="https://cloudcdn.pro/open-sans/v1/logos/open-sans.png" type="image/png" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- Native cross-document View Transitions. Browsers without support
+         ignore the hint and perform an ordinary navigation. -->
+    <meta name="view-transition" content="same-origin" />
+
+    <!-- Authored structured data; see README. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{site_url}}#website",
+            "url": "{{site_url}}",
+            "name": "Open Sans",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "publisher": { "@id": "{{site_url}}#author" }
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "{{site_url}}#typeface",
+            "name": "Open Sans",
+            "description": "A humanist sans-serif typeface designed by Steve Matteson, with a Hebrew extension by Yanek Iontef, served here in ten weights and styles.",
+            "creator": [
+              { "@type": "Person", "name": "Steve Matteson" },
+              { "@type": "Person", "name": "Yanek Iontef" }
+            ],
+            "url": "{{site_url}}"
+          },
+          {
+            "@type": "Person",
+            "@id": "{{site_url}}#author",
+            "name": "Sebastien Rousseau",
+            "url": "https://sebastienrousseau.com/",
+            "sameAs": ["https://github.com/sebastienrousseau"]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "{{permalink}}#webpage",
+            "url": "{{permalink}}",
+            "name": "{{title}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "isPartOf": { "@id": "{{site_url}}#website" },
+            "about": { "@id": "{{site_url}}#typeface" },
+            "author": { "@id": "{{site_url}}#author" },
+            "datePublished": "{{date}}"
+          }
+        ]
+      }
+    </script>
+
+    <!-- Skeletonic Stylus core, loaded before the theme stylesheet
+         so its @layer skeletonic.* blocks are declared first and the
+         theme wins every overlap. No apostrophes in head comments:
+         the ssg quality gate (0.0.69 to 0.0.77) reads one as an opening quote and
+         then pairs the wrong integrity value with theme-init.js. -->
+    <link rel="stylesheet" href="{{site_path}}skeletonic.min.css" />
+    <link rel="stylesheet" href="{{site_path}}styles.css" />
+    <!-- The @font-face rules of Open Sans and Open Sans Hebrew, served by
+         the site next to its font files; the theme gallery has neither,
+         so its samples leave `fonts` unset. A browser downloads only the
+         faces a page uses. -->
+    {{#if fonts}}<link rel="stylesheet" href="/open-sans.css" />
+    <link rel="stylesheet" href="/css/OpenSansHebrew.css" />{{/if}}
+    <script src="{{site_path}}theme-init.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">{{label_skip}}</a>
+
+    {{> header}}
+
+    <main id="main">
+      {{#block "main"}}{{/block}}
+    </main>
+
+    {{> footer}}
+
+    <script src="{{site_path}}main.js" defer></script>
+  </body>
+</html>

@@ -1,8 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="topbar-brand" href="/" rel="home">
-      <img class="brand-logo" src="https://cloudcdn.pro/open-sans/v1/logos/open-sans.png" alt="{{label_home}}" width="32" height="32" />
-      <span class="brand-word" aria-hidden="true">Open<span class="brand-dot"> Sans</span></span>
+    <a class="topbar-brand" href="{{site_path}}" rel="home">
+      {{#if logo}}<img class="brand-logo" src="{{logo}}" alt="{{label_home}}" width="32" height="32" />{{/if}}
+      <span class="brand-word"{{#if logo}} aria-hidden="true"{{/if}}>{{brand_lead}}{{#if brand_tail}}<span class="brand-dot"> {{brand_tail}}</span>{{/if}}</span>
     </a>
 
     <!-- Always present; skeletonic hides it from 64em up. -->
@@ -19,21 +20,31 @@
 
     <div class="topbar-panel" id="navMenu">
       <nav class="topbar-nav" aria-label="{{label_nav}}">
-        <!-- Each specimen is labelled in its own script and language. -->
+        <!-- Up to four links. A link to a specimen in another script
+             sets nav_N_lang and nav_N_dir, so it is labelled in its own
+             script and language; nav_N_current marks the page shown. -->
         <ul class="topbar-links">
-          <li>
-            <a class="topbar-link" href="/" hreflang="en" lang="en" dir="ltr" {{#if nav_latin}}aria-current="page"{{/if}}>Latin</a>
-          </li>
-          <li>
-            <a class="topbar-link" href="/hebrew/" hreflang="he" lang="he" dir="rtl" {{#if nav_hebrew}}aria-current="page"{{/if}}>עברית</a>
-          </li>
-          <li>
-            <a class="topbar-link" href="https://github.com/sebastienrousseau/open-sans.github.io">GitHub</a>
-          </li>
+          {{#if nav_1_label}}<li>
+            <a class="topbar-link" href="{{nav_1_url}}"{{#if nav_1_lang}} hreflang="{{nav_1_lang}}" lang="{{nav_1_lang}}" dir="{{nav_1_dir}}"{{/if}}{{#if nav_1_current}} aria-current="page"{{/if}}>{{nav_1_label}}</a>
+          </li>{{/if}}
+          {{#if nav_2_label}}<li>
+            <a class="topbar-link" href="{{nav_2_url}}"{{#if nav_2_lang}} hreflang="{{nav_2_lang}}" lang="{{nav_2_lang}}" dir="{{nav_2_dir}}"{{/if}}{{#if nav_2_current}} aria-current="page"{{/if}}>{{nav_2_label}}</a>
+          </li>{{/if}}
+          {{#if nav_3_label}}<li>
+            <a class="topbar-link" href="{{nav_3_url}}"{{#if nav_3_lang}} hreflang="{{nav_3_lang}}" lang="{{nav_3_lang}}" dir="{{nav_3_dir}}"{{/if}}{{#if nav_3_current}} aria-current="page"{{/if}}>{{nav_3_label}}</a>
+          </li>{{/if}}
+          {{#if nav_4_label}}<li>
+            <a class="topbar-link" href="{{nav_4_url}}"{{#if nav_4_lang}} hreflang="{{nav_4_lang}}" lang="{{nav_4_lang}}" dir="{{nav_4_dir}}"{{/if}}{{#if nav_4_current}} aria-current="page"{{/if}}>{{nav_4_label}}</a>
+          </li>{{/if}}
         </ul>
       </nav>
 
       <div class="topbar-actions">
+        <!-- Search trigger slot: the generator puts its search button here.
+             Without it the button stays fixed over the mode control at
+             desktop widths. -->
+        <span data-ssg-search></span>
+
         <!-- Icon swapped by CSS on [data-theme]; no scripted relabelling. -->
         <button
           class="theme-toggle"

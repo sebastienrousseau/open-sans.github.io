@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/* The family the specimen theme shows (its --font-specimen), linked from
+   front matter after open-sans.css and css/OpenSansHebrew.css. The Latin
+   family has no Hebrew glyphs, so a Hebrew page falls through to Open
+   Sans Hebrew for each character. Site file, not part of the npm package. */
+:root {
+  --font-specimen: "Open Sans", "Open Sans Hebrew";
+}

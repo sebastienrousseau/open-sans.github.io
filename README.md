@@ -66,7 +66,7 @@ make serve    # build, then serve on http://127.0.0.1:8000
 | :--- | :--- |
 | `open-sans.css`, `css/`, `fonts/` | The npm package; the site publishes them as they are |
 | `_posts/` | The pages: the Latin specimen (`index.md`), the Hebrew specimen (`hebrew.md`, served at `/hebrew/`) and the 404 page |
-| `_layouts/` | The `open-sans` theme from [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io); change it there and run `make theme-sync THEME_DIR=<ssg-themes>/themes/open-sans` |
+| `_layouts/` | The `specimen` theme from [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io); change it there and run `make theme-sync THEME_DIR=<ssg-themes>/themes/specimen` |
 | `ssg.toml` | Site configuration |
 | `scripts/` | Post-build fixes and checks, run by `make build` |
 | `.well-known/security.txt` | RFC 9116 contact, also published at `/security.txt` |

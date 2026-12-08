@@ -13,7 +13,8 @@
 - Writes llms.txt, and copies robots.txt, .well-known/ (and its
   security.txt to the root), the npm package's stylesheets and fonts
   (open-sans.css, css/, fonts/, byte for byte, so the URLs the old site
-  served keep working and the pages use the same files) and 404.html
+  served keep working and the pages use the same files), the site's
+  typeface.css (which sets the theme's --font-specimen) and 404.html
   into the output.
 - Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
 """
@@ -38,8 +39,9 @@ SKIP_IN_SITEMAP = {"404", "404.html", "offline", "thanks"}
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"\s*/?>')
 HREFLANG = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*/?>')
 LOCALES = set(CONFIG.get("i18n", {}).get("locales", []))
-# The npm package files the pages load, published unchanged.
-PACKAGE_FILES = ("open-sans.css",)
+# The npm package files the pages load, published unchanged, and the
+# site's own typeface.css, which names the family the theme shows.
+PACKAGE_FILES = ("open-sans.css", "typeface.css")
 PACKAGE_DIRS = ("css", "fonts")
 # (canonical URL, title, [(hreflang, href)...]) of one indexable page.
 Entry = tuple[str, str, list[tuple[str, str]]]

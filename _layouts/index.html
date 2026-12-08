@@ -1,5 +1,6 @@
 {{#extends "base"}}
 {{#block "main"}}
+<!-- SPDX-License-Identifier: MIT -->
 <section class="hero" aria-labelledby="hero-heading">
   <div class="container hero-inner">
     <div class="hero-copy">
@@ -7,8 +8,8 @@
       <h1 id="hero-heading" class="specimen-display">{{headline}}</h1>
       <p class="lead hero-lead">{{lead}}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/sebastienrousseau/open-sans.github.io/archive/refs/heads/main.zip">{{cta_download}}</a>
-        <a class="btn btn-hero-secondary" href="{{cta_other_href}}" hreflang="{{cta_other_lang}}" lang="{{cta_other_lang}}">{{cta_other}}</a>
+        {{#if cta_download}}<a class="btn btn-primary" href="{{cta_download_href}}">{{cta_download}}</a>{{/if}}
+        {{#if cta_other}}<a class="btn btn-hero-secondary" href="{{cta_other_href}}" hreflang="{{cta_other_lang}}" lang="{{cta_other_lang}}">{{cta_other}}</a>{{/if}}
       </div>
     </div>
   </div>

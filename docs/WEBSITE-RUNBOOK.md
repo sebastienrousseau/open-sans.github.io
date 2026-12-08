@@ -122,7 +122,8 @@ Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
   apex is still served by GitHub Pages (`x-github-request-id` present).
 
 ## Log
-- 2026-12-08: ported to ssg 0.0.77 and the `open-sans` theme; preview
+- 2026-12-08: ported to ssg 0.0.77 and the `open-sans` theme (renamed
+  `specimen` and made anonymous the same day); preview
   Worker deployed (run 48063335616) and checked: `/` and `/hebrew/` 200,
   `/no-such-page` 404 with the site's page, every HTML, CSS, font and text
   file compared byte-identical with `public/`, images only from

@@ -8,9 +8,20 @@
   hand-maintained HTML at the repository root. ssg is pinned in
   `mise.toml` and installed in CI from its release archive, checked
   against the published SHA-256.
-- The layouts are a declared ssg theme, `open-sans`, kept in
+- The layouts are a declared ssg theme, `specimen`, kept in
   ssg-themes.github.io; `make theme-sync` copies it and CI fails when
-  `_layouts/` differs from the pinned commit.
+  `_layouts/` differs from the pinned commit. The theme is anonymous and
+  passes every gallery gate: the site name, logo, links, typeface facts,
+  font stylesheets and copyright holder are front matter in `_posts/`,
+  and `typeface.css` names the family the specimen shows.
+
+### Fixed
+
+- The Hebrew page no longer scrolls ten thousand pixels sideways: the
+  skip link was parked at `left: -9999px`, which a right-to-left page can
+  scroll to. It now waits above the page until focused.
+- The search button sits in the top bar beside the mode control instead
+  of floating over the page, and its accessible name matches its label.
 - The specimens use the package's own fonts and stylesheets
   (`open-sans.css`, `css/OpenSansHebrew.css`, `fonts/`), published by the
   site byte for byte, instead of a stylesheet from unpkg.com. The pages

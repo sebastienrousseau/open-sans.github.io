@@ -1,8 +1,7 @@
 /*!
- * Open Sans site theme for Static Site Generator (SSG), adapted from
- * Prism (financial-infrastructure marketing theme) by way of jspassgen-site,
- * password-generator and minifunctions, with blue accent tokens and a
- * type-specimen list.
+ * Specimen: a typeface specimen theme for Static Site Generator (SSG),
+ * adapted from Prism (financial-infrastructure marketing theme), with blue
+ * accent tokens and a type-specimen list. SPDX-License-Identifier: MIT
  *
  * Token contract
  * --------------
@@ -305,7 +304,10 @@
     --topbar-control-fg: var(--hero-ink);
     --topbar-control-border: var(--hero-line);
 
-    --font-sans: "Open Sans", "Open Sans Hebrew", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    /* --font-specimen names the typeface on show. A site sets it in its
+       own stylesheet (front matter font_css_N); unset, the page falls
+       back to the system sans-serif. */
+    --font-sans: var(--font-specimen, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
       "Liberation Mono", monospace;
@@ -547,15 +549,17 @@
 
   /* Parked off-screen until focused — never `display: none`, which would
      take it out of the tab order entirely. */
+  /* Parked above the page, which is never scrollable in either writing
+     direction: a sideways offset would widen a right-to-left page by the
+     same amount, or sit past its viewport edge. */
   .skip-link {
     position: absolute;
-    left: -9999px;
-    top: 0;
+    inset-inline-start: 1rem;
+    top: -9999px;
     z-index: 999;
   }
 
   .skip-link:focus {
-    left: 1rem;
     top: 1rem;
     display: inline-flex;
     align-items: center;
@@ -2022,7 +2026,7 @@ html { scroll-padding-block-start: 5.5rem; }
   }
 }
 
-/* Mini Functions: the language menu beside the mode control.
+/* The language menu beside the mode control.
    A native <details> disclosure, so it opens without JavaScript; the
    summary takes the mode control's 44-pixel shape and colours. */
 .lang-menu { position: relative; }
@@ -2102,9 +2106,9 @@ html { scroll-padding-block-start: 5.5rem; }
    Type specimen.
 
    One row per weight and style. The family comes from --font-sans, so
-   the Latin page shows Open Sans and the Hebrew page Open Sans Hebrew
-   (the Latin family has no Hebrew glyphs, so the browser falls through
-   to the next family in the stack for each character).
+   every page shows the typeface the site names in --font-specimen. List
+   a script extension after the main family and a page in that script
+   falls through to it for each character the main family lacks.
    --------------------------------------------------------------------- */
 @layer components {
   .specimen-display {

@@ -1,34 +1,38 @@
+<!-- SPDX-License-Identifier: MIT -->
 <footer class="site-footer">
   <div class="container">
+    <!-- Up to three columns of three links, all from front matter. A link
+         to a page in another script sets foot_X_N_lang and foot_X_N_dir. -->
     <div class="footer-cols">
-      <div>
-        <h2>{{foot_typeface}}</h2>
+      {{#if foot_a_title}}<div>
+        <h2>{{foot_a_title}}</h2>
         <ul>
-          <li><a href="/" hreflang="en" lang="en" dir="ltr">Open Sans</a></li>
-          <li><a href="/hebrew/" hreflang="he" lang="he" dir="rtl">Open Sans עברית</a></li>
-          <li><a href="https://github.com/sebastienrousseau/open-sans.github.io/archive/refs/heads/main.zip">{{foot_download}}</a></li>
+          {{#if foot_a_1_label}}<li><a href="{{foot_a_1_url}}"{{#if foot_a_1_lang}} hreflang="{{foot_a_1_lang}}" lang="{{foot_a_1_lang}}" dir="{{foot_a_1_dir}}"{{/if}}>{{foot_a_1_label}}</a></li>{{/if}}
+          {{#if foot_a_2_label}}<li><a href="{{foot_a_2_url}}"{{#if foot_a_2_lang}} hreflang="{{foot_a_2_lang}}" lang="{{foot_a_2_lang}}" dir="{{foot_a_2_dir}}"{{/if}}>{{foot_a_2_label}}</a></li>{{/if}}
+          {{#if foot_a_3_label}}<li><a href="{{foot_a_3_url}}"{{#if foot_a_3_lang}} hreflang="{{foot_a_3_lang}}" lang="{{foot_a_3_lang}}" dir="{{foot_a_3_dir}}"{{/if}}>{{foot_a_3_label}}</a></li>{{/if}}
         </ul>
-      </div>
-      <div>
-        <h2>{{foot_project}}</h2>
+      </div>{{/if}}
+      {{#if foot_b_title}}<div>
+        <h2>{{foot_b_title}}</h2>
         <ul>
-          <li><a href="https://github.com/sebastienrousseau/open-sans.github.io">{{foot_source}}</a></li>
-          <li><a href="https://github.com/sebastienrousseau/open-sans.github.io/blob/main/CHANGELOG.md">{{foot_changelog}}</a></li>
-          <li><a href="https://github.com/sebastienrousseau/open-sans.github.io/blob/main/LICENSES/README.md">{{foot_licences}}</a></li>
+          {{#if foot_b_1_label}}<li><a href="{{foot_b_1_url}}"{{#if foot_b_1_lang}} hreflang="{{foot_b_1_lang}}" lang="{{foot_b_1_lang}}" dir="{{foot_b_1_dir}}"{{/if}}>{{foot_b_1_label}}</a></li>{{/if}}
+          {{#if foot_b_2_label}}<li><a href="{{foot_b_2_url}}"{{#if foot_b_2_lang}} hreflang="{{foot_b_2_lang}}" lang="{{foot_b_2_lang}}" dir="{{foot_b_2_dir}}"{{/if}}>{{foot_b_2_label}}</a></li>{{/if}}
+          {{#if foot_b_3_label}}<li><a href="{{foot_b_3_url}}"{{#if foot_b_3_lang}} hreflang="{{foot_b_3_lang}}" lang="{{foot_b_3_lang}}" dir="{{foot_b_3_dir}}"{{/if}}>{{foot_b_3_label}}</a></li>{{/if}}
         </ul>
-      </div>
-      <div>
-        <h2>{{foot_site}}</h2>
+      </div>{{/if}}
+      {{#if foot_c_title}}<div>
+        <h2>{{foot_c_title}}</h2>
         <ul>
-          <li><a href="/llms.txt">llms.txt</a></li>
-          <li><a href="/sitemap.xml">{{foot_sitemap}}</a></li>
+          {{#if foot_c_1_label}}<li><a href="{{foot_c_1_url}}"{{#if foot_c_1_lang}} hreflang="{{foot_c_1_lang}}" lang="{{foot_c_1_lang}}" dir="{{foot_c_1_dir}}"{{/if}}>{{foot_c_1_label}}</a></li>{{/if}}
+          {{#if foot_c_2_label}}<li><a href="{{foot_c_2_url}}"{{#if foot_c_2_lang}} hreflang="{{foot_c_2_lang}}" lang="{{foot_c_2_lang}}" dir="{{foot_c_2_dir}}"{{/if}}>{{foot_c_2_label}}</a></li>{{/if}}
+          {{#if foot_c_3_label}}<li><a href="{{foot_c_3_url}}"{{#if foot_c_3_lang}} hreflang="{{foot_c_3_lang}}" lang="{{foot_c_3_lang}}" dir="{{foot_c_3_dir}}"{{/if}}>{{foot_c_3_label}}</a></li>{{/if}}
         </ul>
-      </div>
+      </div>{{/if}}
     </div>
 
     <div class="footer-bottom">
       <p class="footer-note">
-        © 2021-2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.
+        © {{copyright_years}} {{#if org_url}}<a href="{{org_url}}" rel="author">{{org_name}}</a>{{/if}}.
         {{foot_licence}}
       </p>
       <p class="footer-credit">{{foot_built}} <a class="made-with-ssg" href="https://static-site-generator.com/">SSG</a> &amp; <a href="https://skeletonic.com/">Skeletonic CSS</a>.</p>

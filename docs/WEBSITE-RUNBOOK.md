@@ -1,6 +1,7 @@
 # Open Sans Website Runbook
 
-Domain: open-sans.com · Repository: sebastienrousseau/open-sans.github.io · Worker: open-sans
+Domain: open-sans.com · Worker: open-sans ·
+Repository: sebastienrousseau/open-sans.github.io
 Last verified: 2026-12-08
 
 Evidence below comes from `make build` on `feat/v0.0.6` and from the
@@ -10,6 +11,7 @@ preview Worker `https://open-sans-preview.team-rousseau-account.workers.dev`
 Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
 
 ## 1. Hosting and deploy
+
 - [x] wrangler config: preview and env.production, route open-sans.com/*
   (2026-12-08: `wrangler.jsonc`; `npx wrangler@4.168.0 deploy --dry-run
   --env=production` read 122 files and exited cleanly)
@@ -29,6 +31,7 @@ Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
   Worker is verified on open-sans.com.
 
 ## 2. Cloudflare zone
+
 - [ ] DNSSEC on, DS at registrar, AD returned. Pending: owner zone script
   (2026-12-08: `dig +dnssec open-sans.com @1.1.1.1` has no `ad` flag).
 - [ ] Apex and www proxied; verification records DNS-only. Pending: owner
@@ -66,13 +69,14 @@ Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
 - [ ] Bot Fight Mode off, no AI-crawler block, Email Obfuscation off.
   Pending: owner zone script.
 - [ ] security.txt: Contact
-  https://github.com/sebastienrousseau/open-sans.github.io/security/advisories/new,
-  Policy https://github.com/sebastienrousseau/open-sans.github.io/security/policy,
+  <https://github.com/sebastienrousseau/open-sans.github.io/security/advisories/new>,
+  Policy <https://github.com/sebastienrousseau/open-sans.github.io/security/policy>,
   Expires 2027-11-30. Pending: owner zone script (the preview serves the
   file at both paths; on the live domain Cloudflare's managed security.txt
   answers instead, with another contact, until the script turns it off).
 
 ## 3. Build
+
 - [x] ssg at the latest release, pinned in mise
   (2026-12-08: `mise.toml` `"cargo:ssg" = "0.0.77"`; releases/latest
   redirects to v0.0.77; CI archive SHA-256 4e2633b0...5a55452 matches the
@@ -85,6 +89,7 @@ Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
   problems; no `127.0.0.1` or `localhost` in `public/`)
 
 ## 4. Pages and SEO
+
 - [x] Canonical, og:url, hreflang, sitemap and links use /x/
   (2026-12-08: `check-seo.py public https://open-sans.com`: 0 problems)
 - [x] Titles <= 60, descriptions 110 to 160, unique
@@ -106,6 +111,7 @@ Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
   and height (ssg audit `images` OK).
 
 ## 5. Search consoles
+
 - [ ] Google Search Console verified; sitemap submitted; old ones removed.
   Pending: owner (two `google-site-verification` TXT records exist).
 - [ ] Bing Webmaster Tools verified; sitemap submitted. Pending: owner.
@@ -113,15 +119,18 @@ Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
 - [ ] Fixed issues sent for validation after the release. Pending: owner.
 
 ## 6. Release
+
 - [ ] feat/v0.0.6 pull request, preview checked, merged by the owner.
   Pending: preview checked 2026-12-08 (above); the pull request is opened
   and merged by `/tmp/open-sans.github.io/finish-release.sh`.
 
 ## 7. Verification (live domain, after deploy)
+
 - [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending: the
   apex is still served by GitHub Pages (`x-github-request-id` present).
 
 ## Log
+
 - 2026-12-08: ported to ssg 0.0.77 and the `open-sans` theme (renamed
   `specimen` and made anonymous the same day); preview
   Worker deployed (run 48063335616) and checked: `/` and `/hebrew/` 200,

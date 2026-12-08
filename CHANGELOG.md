@@ -51,7 +51,6 @@
 - `LICENSES/README.md` quotes the copyright and licence notices embedded
   in the font files, which stay unmodified.
 
-
 ## [0.0.3]
 
 ### Fixed

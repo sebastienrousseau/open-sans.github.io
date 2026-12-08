@@ -34,6 +34,7 @@ class HeadParser(HTMLParser):
     """Collect canonical, og:url, hreflang alternates and <a href>s."""
 
     def __init__(self):
+        """Start with no canonical, og:url, alternates or links."""
         super().__init__()
         self.canonical = None
         self.og_url = None

@@ -162,8 +162,10 @@ def check_fragments() -> list[str]:
 
 
 def sitemap_entries() -> list[Entry]:
-    """Fix every page; return (canonical URL, title, hreflang alternates)
-    of the indexable ones."""
+    """Fix every page and list the indexable ones.
+
+    Return (canonical URL, title, hreflang alternates) for each.
+    """
     entries = []
     for page in sorted(OUT.rglob("*.html")):
         url = fix_page(page)

@@ -1,16 +1,13 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
-<p align="center">
-  <img src="https://cloudcdn.pro/open-sans/v1/banners/banner-open-sans.min.svg" alt="Banner representing the Open Sans typeface" width="600" />
-</p>
+# open-sans.com
 
-<h1 align="center">open-sans.com</h1>
+![Banner representing the Open Sans typeface][banner]
 
-<p align="center">
-  The Open Sans and Open Sans Hebrew web fonts, their stylesheets, and the
-  source of the <a href="https://open-sans.com/">open-sans.com</a> type
-  specimen.
-</p>
+The Open Sans and Open Sans Hebrew web fonts, their stylesheets, and the
+source of the [open-sans.com](https://open-sans.com/) type specimen.
+
+[banner]: https://cloudcdn.pro/open-sans/v1/banners/banner-open-sans.min.svg
 
 ---
 
@@ -62,16 +59,22 @@ make serve    # build, then serve on http://127.0.0.1:8000
 
 ## Layout
 
-| Path | What it holds |
-| :--- | :--- |
-| `open-sans.css`, `css/`, `fonts/` | The npm package; the site publishes them as they are |
-| `_posts/` | The pages: the Latin specimen (`index.md`), the Hebrew specimen (`hebrew.md`, served at `/hebrew/`) and the 404 page |
-| `_layouts/` | The `specimen` theme from [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io); change it there and run `make theme-sync THEME_DIR=<ssg-themes>/themes/specimen` |
-| `ssg.toml` | Site configuration |
-| `scripts/` | Post-build fixes and checks, run by `make build` |
-| `.well-known/security.txt` | RFC 9116 contact, also published at `/security.txt` |
-| `wrangler.jsonc`, `worker/` | Cloudflare Workers static assets; `worker/notFound.js` answers `/404` with status 404 |
-| `docs/WEBSITE-RUNBOOK.md` | The site's checklist against the website standard, with evidence |
+- `open-sans.css`, `css/`, `fonts/`: the npm package; the site publishes
+  them as they are.
+- `_posts/`: the pages: the Latin specimen (`index.md`), the Hebrew
+  specimen (`hebrew.md`, served at `/hebrew/`) and the 404 page.
+- `_layouts/`: the `specimen` theme from
+  [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+  Change it there and run
+  `make theme-sync THEME_DIR=<ssg-themes>/themes/specimen`.
+- `ssg.toml`: site configuration.
+- `scripts/`: post-build fixes and checks, run by `make build`.
+- `.well-known/security.txt`: RFC 9116 contact, also published at
+  `/security.txt`.
+- `wrangler.jsonc`, `worker/`: Cloudflare Workers static assets;
+  `worker/notFound.js` answers `/404` with status 404.
+- `docs/WEBSITE-RUNBOOK.md`: the site's checklist against the website
+  standard, with evidence.
 
 Every image on the site is served from
 [cloudcdn.pro](https://cloudcdn.pro/); the pages' CSP allows that host for

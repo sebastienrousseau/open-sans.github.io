@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Finish the site that `ssg build` wrote, using the values in ssg.toml.
+"""
+Finish the site that `ssg build` wrote, using the values in ssg.toml.
 
 - Points og:url at each page's own canonical URL (the layout's shared
   head cannot know it; ssg sets the canonical), and the hreflang
@@ -27,7 +28,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -47,17 +47,28 @@ PACKAGE_DIRS = ("css", "fonts")
 Entry = tuple[str, str, list[tuple[str, str]]]
 
 
+def load_dates(path: Path) -> dict[str, str]:
+    """
+    Read the commit dates scripts/source-dates.sh wrote before this script.
+
+    Each line is "path<TAB>YYYY-MM-DD"; "." is the repository's last commit.
+    A missing file or an empty date leaves the entry out.
+    """
+    if not path.is_file():
+        return {}
+    dates = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        name, _, date = line.partition("\t")
+        if date:
+            dates[name] = date
+    return dates
+
+
+DATES = load_dates(Path(".build/source-dates.tsv"))
+
+
 def last_commit_date() -> str:
-    date = os.environ.get("SITE_DATE")
-    if date:
-        return date
-    out = subprocess.run(
-        ["git", "log", "-1", "--format=%cs"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return out.stdout.strip() or "1970-01-01"
+    return os.environ.get("SITE_DATE") or DATES.get(".") or "1970-01-01"
 
 
 def source_date(page: Path) -> str:
@@ -70,13 +81,7 @@ def source_date(page: Path) -> str:
     else:
         name = f"{rel}.md"
     src = Path(CONFIG["content_dir"]) / name
-    out = subprocess.run(
-        ["git", "log", "-1", "--format=%cs", "--", str(src)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return out.stdout.strip() or last_commit_date()
+    return DATES.get(str(src)) or last_commit_date()
 
 
 def fix_page(page: Path) -> str | None:
@@ -162,7 +167,8 @@ def check_fragments() -> list[str]:
 
 
 def sitemap_entries() -> list[Entry]:
-    """Fix every page and list the indexable ones.
+    """
+    Fix every page and list the indexable ones.
 
     Return (canonical URL, title, hreflang alternates) for each.
     """

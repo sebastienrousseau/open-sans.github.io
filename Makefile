@@ -19,6 +19,8 @@ build:
 	python3 scripts/contrast.py
 	ssg build -f ssg.toml -q
 	python3 scripts/anchor_headings.py public
+	mkdir -p .build
+	bash scripts/source-dates.sh _posts > .build/source-dates.tsv
 	python3 scripts/post-build.py
 	python3 scripts/prune-output.py public
 	ssg audit -o public -f ssg.toml --skip-network

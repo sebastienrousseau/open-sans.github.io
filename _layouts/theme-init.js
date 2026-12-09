@@ -17,4 +17,4 @@
   } catch (e) {
     /* Private browsing or blocked storage: fall back to the OS preference. */
   }
-})();
+}());

@@ -37,19 +37,16 @@
   :root[data-theme="light"] {
     --bg: #f8fafc;
     --bg-soft: #f1f5f9;
-    --surface: #ffffff;
+    --surface: #fff;
     --surface-soft: #f1f5f9;
-
     --ink: #0f172a;
     --ink-soft: #334155;
     --ink-muted: #414c5f;
-
     --accent: #1e40af;
     --accent-hover: #1e3a8a;
-    --accent-ink: #ffffff;
+    --accent-ink: #fff;
     --accent-soft: #dbeafe;
     --on-accent-soft: #1e3a8a;
-
     --line: #6f7c90;
     --line-soft: #e2e8f0;
     --focus: #2563eb;
@@ -68,7 +65,7 @@
     /* The dark surfaces, the same in both schemes. */
     --hero-bg: #0f172a;
     --hero-surface: #1e293b;
-    --hero-ink: #ffffff;
+    --hero-ink: #fff;
     --hero-ink-soft: #cbd5e1;
     --hero-line: #64748b;
     --hero-accent: #93c5fd;
@@ -81,7 +78,7 @@
        they carry to WCAG 1.4.11 (3:1) against the *lightest* stop — the
        one that decides whether the icon is visible. Two of these were
        hand-picked at 2.5:1 before the gate covered them. */
-    --badge-ink: #ffffff;
+    --badge-ink: #fff;
     --badge-blue-from: #5b1f99;
     --badge-blue-to: #7a35c4;
     --badge-clay-from: #b05a3f;
@@ -105,7 +102,6 @@
     --code-comment: #aab4c5;
     --code-property: #e4ccfc;
     --code-number: #86efac;
-
     --shadow-sm: 0 1px 3px rgb(15 23 42 / 8%);
     --shadow-md: 0 12px 32px -12px rgb(15 23 42 / 22%);
     --shadow-lg: 0 30px 60px -24px rgb(15 23 42 / 35%);
@@ -121,21 +117,17 @@
       --bg-soft: #0f1528;
       --surface: #161d31;
       --surface-soft: #1e263c;
-
       --ink: #f8fafc;
       --ink-soft: #d5dbe5;
       --ink-muted: #b8c1cf;
-
       --accent: #93c5fd;
       --accent-hover: #bfdbfe;
       --accent-ink: #0f172a;
       --accent-soft: #172554;
       --on-accent-soft: #dbeafe;
-
       --line: #727c92;
       --line-soft: #283149;
       --focus: #60a5fa;
-
       --green-text: #a7dcc1;
       --green-soft: #173628;
       --green: #6cc39a;
@@ -145,10 +137,9 @@
       --gold-soft: #3a2f14;
       --burgundy-text: #f9b4d0;
       --burgundy-soft: #3d1a2b;
-
       --hero-bg: #0f172a;
       --hero-surface: #1e293b;
-      --hero-ink: #ffffff;
+      --hero-ink: #fff;
       --hero-ink-soft: #cbd5e1;
       --hero-line: #64748b;
       --hero-accent: #93c5fd;
@@ -161,7 +152,7 @@
          they carry to WCAG 1.4.11 (3:1) against the *lightest* stop — the
          one that decides whether the icon is visible. Two of these were
          hand-picked at 2.5:1 before the gate covered them. */
-      --badge-ink: #ffffff;
+      --badge-ink: #fff;
       --badge-blue-from: #5b1f99;
       --badge-blue-to: #7a35c4;
       --badge-clay-from: #b05a3f;
@@ -174,7 +165,6 @@
       --badge-burgundy-to: #be185d;
       --badge-navy-from: #0f172a;
       --badge-navy-to: #334155;
-
       --code-bg: #0b1120;
       --code-bar: #151d30;
       --code-plain: #f1f5f9;
@@ -184,7 +174,6 @@
       --code-comment: #aab4c5;
       --code-property: #e4ccfc;
       --code-number: #86efac;
-
       --shadow-sm: 0 1px 3px rgb(0 0 0 / 55%);
       --shadow-md: 0 12px 32px -12px rgb(0 0 0 / 70%);
       --shadow-lg: 0 30px 60px -24px rgb(0 0 0 / 80%);
@@ -199,21 +188,17 @@
     --bg-soft: #0f1528;
     --surface: #161d31;
     --surface-soft: #1e263c;
-
     --ink: #f8fafc;
     --ink-soft: #d5dbe5;
     --ink-muted: #b8c1cf;
-
     --accent: #93c5fd;
     --accent-hover: #bfdbfe;
     --accent-ink: #0f172a;
     --accent-soft: #172554;
     --on-accent-soft: #dbeafe;
-
     --line: #727c92;
     --line-soft: #283149;
     --focus: #60a5fa;
-
     --green-text: #a7dcc1;
     --green-soft: #173628;
     --green: #6cc39a;
@@ -223,10 +208,9 @@
     --gold-soft: #3a2f14;
     --burgundy-text: #f9b4d0;
     --burgundy-soft: #3d1a2b;
-
     --hero-bg: #0f172a;
     --hero-surface: #1e293b;
-    --hero-ink: #ffffff;
+    --hero-ink: #fff;
     --hero-ink-soft: #cbd5e1;
     --hero-line: #64748b;
     --hero-accent: #93c5fd;
@@ -239,7 +223,7 @@
        they carry to WCAG 1.4.11 (3:1) against the *lightest* stop — the
        one that decides whether the icon is visible. Two of these were
        hand-picked at 2.5:1 before the gate covered them. */
-    --badge-ink: #ffffff;
+    --badge-ink: #fff;
     --badge-blue-from: #5b1f99;
     --badge-blue-to: #7a35c4;
     --badge-clay-from: #b05a3f;
@@ -252,7 +236,6 @@
     --badge-burgundy-to: #be185d;
     --badge-navy-from: #0f172a;
     --badge-navy-to: #334155;
-
     --code-bg: #0b1120;
     --code-bar: #151d30;
     --code-plain: #f1f5f9;
@@ -262,7 +245,6 @@
     --code-comment: #aab4c5;
     --code-property: #e4ccfc;
     --code-number: #86efac;
-
     --shadow-sm: 0 1px 3px rgb(0 0 0 / 55%);
     --shadow-md: 0 12px 32px -12px rgb(0 0 0 / 70%);
     --shadow-lg: 0 30px 60px -24px rgb(0 0 0 / 80%);
@@ -278,7 +260,6 @@
     --step-2: clamp(1.5rem, 1.34rem + 0.8vw, 2rem);
     --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.9rem);
     --step-4: clamp(2.3rem, 1.8rem + 2.6vw, 4rem);
-
     --measure: 68ch;
     --radius: 12px;
     --radius-lg: 18px;
@@ -549,6 +530,7 @@
 
   /* Parked off-screen until focused — never `display: none`, which would
      take it out of the tab order entirely. */
+
   /* Parked above the page, which is never scrollable in either writing
      direction: a sideways offset would widen a right-to-left page by the
      same amount, or sit past its viewport edge. */
@@ -627,10 +609,6 @@
     stroke-width: 2.25;
     stroke-linecap: round;
     stroke-linejoin: round;
-  }
-
-  .nav-disclosure[aria-expanded="true"] svg {
-    transform: rotate(180deg);
   }
 
   /* The panel: a light surface in both schemes' own surface colour, so
@@ -950,6 +928,7 @@
     align-items: start;
     padding: clamp(1rem, 0.5rem + 2vw, 2rem);
     border-radius: var(--radius-lg);
+
     /* Translucent, because the mesh below sits *behind* this background
        rather than on top of it — see `.hero-glow`. Carries no text of its
        own; every word in the stage is on an opaque card. */
@@ -964,6 +943,7 @@
     z-index: 0;
     width: 100%;
     height: 100%;
+
     /* This is the stage's decorative background, so it must fill the frame.
        `contain` letterboxed the portrait asset and left navy gutters at both
        inline edges on wide screens. */
@@ -985,6 +965,7 @@
       radial-gradient(at 50% 50%, #7a35c4 0, transparent 40%);
     filter: blur(40px);
     pointer-events: none;
+
     /* Behind the stage's own background, not among the cards.
      *
      * With the default `z-index: auto` this element shares a paint layer
@@ -1036,11 +1017,6 @@
     flex-wrap: wrap;
   }
 
-  .mock-row + .mock-label,
-  .mock-amount + .mock-row {
-    margin-block-start: 0.9rem;
-  }
-
   .mock-chip {
     display: block;
     width: 36px;
@@ -1066,12 +1042,16 @@
     color: var(--ink-muted);
   }
 
+  .mock-row + .mock-label,
+  .mock-amount + .mock-row {
+    margin-block-start: 0.9rem;
+  }
+
   .mock-label-clay {
     color: var(--clay-text);
   }
 
   .mock-amount {
-    display: block;
     margin-block-start: 0.25rem;
     font-size: var(--step-2);
     font-weight: 800;
@@ -1237,6 +1217,12 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  /* The open disclosure's chevron turns over. It follows the other icon
+     rules so no lower-specificity `svg` rule comes after it. */
+  .nav-disclosure[aria-expanded="true"] svg {
+    transform: rotate(180deg);
   }
 
   /* Icon grounds. Decorative gradients under a white glyph only — no
@@ -1741,34 +1727,34 @@
 
   :root,
   :root[data-theme="dark"] {
-    --bg: #ffffff;
-    --bg-soft: #ffffff;
-    --surface: #ffffff;
-    --surface-soft: #ffffff;
-    --ink: #000000;
+    --bg: #fff;
+    --bg-soft: #fff;
+    --surface: #fff;
+    --surface-soft: #fff;
+    --ink: #000;
     --ink-soft: #1a1a1a;
-    --ink-muted: #333333;
-    --accent: #000000;
-    --line: #666666;
-    --line-soft: #999999;
-    --hero-bg: #ffffff;
-    --hero-surface: #ffffff;
-    --hero-ink: #000000;
+    --ink-muted: #333;
+    --accent: #000;
+    --line: #666;
+    --line-soft: #999;
+    --hero-bg: #fff;
+    --hero-surface: #fff;
+    --hero-ink: #000;
     --hero-ink-soft: #1a1a1a;
-    --hero-line: #999999;
-    --hero-accent: #000000;
-    --hero-clay: #000000;
-    --code-bg: #ffffff;
-    --code-bar: #ffffff;
-    --code-plain: #000000;
-    --code-keyword: #000000;
-    --code-function: #000000;
-    --code-string: #000000;
-    --code-comment: #333333;
-    --code-property: #000000;
-    --code-number: #000000;
-    --green-text: #000000;
-    --green: #333333;
+    --hero-line: #999;
+    --hero-accent: #000;
+    --hero-clay: #000;
+    --code-bg: #fff;
+    --code-bar: #fff;
+    --code-plain: #000;
+    --code-keyword: #000;
+    --code-function: #000;
+    --code-string: #000;
+    --code-comment: #333;
+    --code-property: #000;
+    --code-number: #000;
+    --green-text: #000;
+    --green: #333;
     color-scheme: light;
   }
 
@@ -1893,14 +1879,6 @@ footer a,
   min-width: 44px;
 }
 
-/* A link that is the entire content of its paragraph is a control, not a
-   phrase inside a sentence, so 2.5.5's inline exception does not apply. */
-.container > p > a:only-child {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-}
-
 /* WCAG 2.4.11/2.4.12 Focus Not Obscured. The header is sticky, so scrolling
    to a focused control - or to a fragment - can park it underneath. 6rem
    clears this header at its tallest single row (68px) with room to spare. */
@@ -1954,7 +1932,6 @@ html { scroll-padding-block-start: 5.5rem; }
 
 /* A consistent proportional rhythm below every heading level. */
 :where(h1, h2, h3, h4, h5, h6) { padding-block-end: 0.35em; }
-.site-footer .footer-credit a { display: inline; min-width: 0; min-height: 0; padding: 0; margin: 0; white-space: nowrap; }
 /* WCAG 2.5.5: a masthead link is at least 44px wide. "FAQ" and "Docs"
    are narrower than that as text, so the box grows and the word sits
    in its middle. Below 48rem the links are full-width rows already. */
@@ -1974,7 +1951,7 @@ html { scroll-padding-block-start: 5.5rem; }
   border: 1px solid #5d6375;
   border-radius: 50%;
   background: #151928;
-  color: #ffffff;
+  color: #fff;
   box-shadow: none;
   cursor: pointer;
   display: flex;
@@ -1983,6 +1960,7 @@ html { scroll-padding-block-start: 5.5rem; }
   justify-content: center;
   font-size: 1.2rem;
   line-height: 1;
+
   /* This site's skeletonic.min.css styles `.topbar-actions > #mode-toggle`
      with !important declarations, which beat the unlayered rules here.
      They read these properties, so the control gets Voxt's shape and
@@ -1990,7 +1968,7 @@ html { scroll-padding-block-start: 5.5rem; }
   --topbar-radius: 50%;
   --topbar-control-bg: #151928;
   --topbar-control-border: #5d6375;
-  --topbar-control-fg: #ffffff;
+  --topbar-control-fg: #fff;
 }
 #mode-toggle .visually-hidden {
   position: absolute;
@@ -2041,7 +2019,7 @@ html { scroll-padding-block-start: 5.5rem; }
   border: 1px solid #5d6375;
   border-radius: 22px;
   background: #151928;
-  color: #ffffff;
+  color: #fff;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -2149,4 +2127,17 @@ html { scroll-padding-block-start: 5.5rem; }
   .w-700 { font-weight: 700; }
   .w-900 { font-weight: 900; }
   .is-italic { font-style: italic; }
+}
+
+/* The footer credit stays a plain inline link; it follows the general
+   `a` rules above so none of them comes after it. */
+.site-footer .footer-credit a { display: inline; min-width: 0; min-height: 0; padding: 0; margin: 0; white-space: nowrap; }
+
+/* A link that is the entire content of its paragraph is a control, not a
+   phrase inside a sentence, so 2.5.5's inline exception does not apply.
+   Last in the file, after the less specific `a` rules it outranks. */
+.container > p > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }

@@ -3,7 +3,8 @@
 # Copied from scripts/anchor_headings.py in
 # github.com/sebastienrousseau/ssg-themes.github.io (MIT), then
 # formatted with ruff.
-"""Give rendered headings stable ids, and verify every in-page link resolves.
+"""
+Give rendered headings stable ids, and verify every in-page link resolves.
 
 ssg renders Markdown with pulldown-cmark configured for HTML output only.
 pulldown-cmark does not generate heading ids, and the `{#id}` attribute

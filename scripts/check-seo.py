@@ -1,4 +1,5 @@
-"""Check built HTML for the URL defects Ahrefs Site Audit reports.
+"""
+Check built HTML for the URL defects Ahrefs Site Audit reports.
 
 Usage: python3 scripts/check-seo.py [site_dir] [base_url]
 

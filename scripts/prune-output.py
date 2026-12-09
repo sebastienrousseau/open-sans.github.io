@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Reduce the built site to what the host should serve.
+"""
+Reduce the built site to what the host should serve.
 
 - ssg writes sitemap.xml, rss.xml, news-sitemap.xml, robots.txt and
   manifest.json into every page directory as well as the root; pages

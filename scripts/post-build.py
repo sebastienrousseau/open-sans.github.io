@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""
-Finish the site that `ssg build` wrote, using the values in ssg.toml.
+"""Finish the site that `ssg build` wrote, using the values in ssg.toml."""
 
-- Points og:url at each page's own canonical URL (the layout's shared
-  head cannot know it; ssg sets the canonical), and the hreflang
-  alternates ssg's i18n step writes as /x/index.html at the canonical
-  directory form /x/.
-- Replaces the dev-server origin ssg leaves in some links with base_url.
-- Writes one sitemap.xml for the whole site, every page with its
-  language alternates, dated by the last commit, so a rebuild of the
-  same commit produces the same file.
-- Writes llms.txt, and copies robots.txt, .well-known/ (and its
-  security.txt to the root), the npm package's stylesheets and fonts
-  (open-sans.css, css/, fonts/, byte for byte, so the URLs the old site
-  served keep working and the pages use the same files), the site's
-  typeface.css (which sets the theme's --font-specimen) and 404.html
-  into the output.
-- Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
-"""
+# - Points og:url at each page's own canonical URL (the layout's shared
+#   head cannot know it; ssg sets the canonical), and the hreflang
+#   alternates ssg's i18n step writes as /x/index.html at the canonical
+#   directory form /x/.
+# - Replaces the dev-server origin ssg leaves in some links with base_url.
+# - Writes one sitemap.xml for the whole site, every page with its
+#   language alternates, dated by the last commit, so a rebuild of the
+#   same commit produces the same file.
+# - Writes llms.txt, and copies robots.txt, .well-known/ (and its
+#   security.txt to the root), the npm package's stylesheets and fonts
+#   (open-sans.css, css/, fonts/, byte for byte, so the URLs the old site
+#   served keep working and the pages use the same files), the site's
+#   typeface.css (which sets the theme's --font-specimen) and 404.html
+#   into the output.
+# - Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
 
 from __future__ import annotations
 
@@ -48,12 +46,9 @@ Entry = tuple[str, str, list[tuple[str, str]]]
 
 
 def load_dates(path: Path) -> dict[str, str]:
-    """
-    Read the commit dates scripts/source-dates.sh wrote before this script.
-
-    Each line is "path<TAB>YYYY-MM-DD"; "." is the repository's last commit.
-    A missing file or an empty date leaves the entry out.
-    """
+    """Read the commit dates scripts/source-dates.sh wrote before this script."""
+    # Each line is "path<TAB>YYYY-MM-DD"; "." is the repository's last commit.
+    # A missing file or an empty date leaves the entry out.
     if not path.is_file():
         return {}
     dates = {}
@@ -167,11 +162,8 @@ def check_fragments() -> list[str]:
 
 
 def sitemap_entries() -> list[Entry]:
-    """
-    Fix every page and list the indexable ones.
-
-    Return (canonical URL, title, hreflang alternates) for each.
-    """
+    """Fix every page and list the indexable ones."""
+    # Return (canonical URL, title, hreflang alternates) for each.
     entries = []
     for page in sorted(OUT.rglob("*.html")):
         url = fix_page(page)

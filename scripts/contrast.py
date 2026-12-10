@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""
-WCAG contrast gate for open-sans.com's colour tokens.
+"""WCAG contrast gate for open-sans.com's colour tokens."""
 
-Adapted from scripts/contrast.py in github.com/sebastienrousseau/ssg-themes.github.io
-(MIT): the same ratios and the same token pairs as the Prism theme, read from
-this site's _layouts/styles.css in light mode and in both dark blocks (the
-prefers-color-scheme one and the explicit toggle). Text needs 7:1 (WCAG AAA),
-non-text UI 3:1.
-
-Two additions over the theme's list:
-
-- HOVER_PAIRS: the hover and inherited-text states the theme's list left
-  out (a button label on its hover colour, body text on the soft surface
-  behind code blocks and hovered menu items).
-- rule_pairs(): every rule in the stylesheet that sets both `color` and
-  `background` to a single token is checked at 7:1 as well, so a new
-  component cannot pair two tokens without the gate seeing it.
-"""
+# Adapted from scripts/contrast.py in github.com/sebastienrousseau/ssg-themes.github.io
+# (MIT): the same ratios and the same token pairs as the Prism theme, read from
+# this site's _layouts/styles.css in light mode and in both dark blocks (the
+# prefers-color-scheme one and the explicit toggle). Text needs 7:1 (WCAG AAA),
+# non-text UI 3:1.
+#
+# Two additions over the theme's list:
+#
+# - HOVER_PAIRS: the hover and inherited-text states the theme's list left
+#   out (a button label on its hover colour, body text on the soft surface
+#   behind code blocks and hovered menu items).
+# - rule_pairs(): every rule in the stylesheet that sets both `color` and
+#   `background` to a single token is checked at 7:1 as well, so a new
+#   component cannot pair two tokens without the gate seeing it.
 
 from __future__ import annotations
 

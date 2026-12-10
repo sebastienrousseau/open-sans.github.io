@@ -1,24 +1,22 @@
-"""
-Check built HTML for the URL defects Ahrefs Site Audit reports.
+"""Check built HTML for the URL defects Ahrefs Site Audit reports."""
 
-Usage: python3 scripts/check-seo.py [site_dir] [base_url]
-
-Reads every HTML page under site_dir (default: public) and its sitemap.xml,
-then fails (exit 1) when:
-
-- an internal link points at /x/index.html or /x.html instead of /x/
-  (Ahrefs: "Canonical URL has no incoming internal links");
-- a sitemap <loc> is not the canonical URL of a built page
-  (Ahrefs: "Non-canonical page in sitemap");
-- an hreflang alternate is empty or is not the canonical URL of a built
-  page, or a page has alternates but none to itself
-  (Ahrefs: "Hreflang to non-canonical", "Self-reference hreflang missing");
-- og:url differs from the page's canonical
-  (Ahrefs: "Open Graph URL not matching canonical");
-- a URL points at a development host (127.0.0.1, localhost, 0.0.0.0).
-
-Standard library only.
-"""
+# Usage: python3 scripts/check-seo.py [site_dir] [base_url]
+#
+# Reads every HTML page under site_dir (default: public) and its sitemap.xml,
+# then fails (exit 1) when:
+#
+# - an internal link points at /x/index.html or /x.html instead of /x/
+#   (Ahrefs: "Canonical URL has no incoming internal links");
+# - a sitemap <loc> is not the canonical URL of a built page
+#   (Ahrefs: "Non-canonical page in sitemap");
+# - an hreflang alternate is empty or is not the canonical URL of a built
+#   page, or a page has alternates but none to itself
+#   (Ahrefs: "Hreflang to non-canonical", "Self-reference hreflang missing");
+# - og:url differs from the page's canonical
+#   (Ahrefs: "Open Graph URL not matching canonical");
+# - a URL points at a development host (127.0.0.1, localhost, 0.0.0.0).
+#
+# Standard library only.
 
 import argparse
 import pathlib

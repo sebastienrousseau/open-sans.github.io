@@ -3,24 +3,22 @@
 # Copied from scripts/anchor_headings.py in
 # github.com/sebastienrousseau/ssg-themes.github.io (MIT), then
 # formatted with ruff.
-"""
-Give rendered headings stable ids, and verify every in-page link resolves.
+"""Give rendered headings stable ids, and verify every in-page link resolves."""
 
-ssg renders Markdown with pulldown-cmark configured for HTML output only.
-pulldown-cmark does not generate heading ids, and the `{#id}` attribute
-syntax is not enabled either — it renders as literal text. So a page whose
-front matter declares an "On this page" list produces a table of contents
-whose every entry points at an id that was never emitted.
-
-Measured on this repository when the check was written: 19 distinct dangling
-fragments, 17 in lucid and 2 in voxt. Every in-page link the two themes
-offered was inert, in both languages, on every page.
-
-Nothing catches that on its own: linkinator resolves `/page/#thing` by
-requesting `/page/`, which is a 200, and axe has no rule for it. Hence the
-second half of this script, which resolves fragments itself and fails the
-build when one is dangling.
-"""
+# ssg renders Markdown with pulldown-cmark configured for HTML output only.
+# pulldown-cmark does not generate heading ids, and the `{#id}` attribute
+# syntax is not enabled either — it renders as literal text. So a page whose
+# front matter declares an "On this page" list produces a table of contents
+# whose every entry points at an id that was never emitted.
+#
+# Measured on this repository when the check was written: 19 distinct dangling
+# fragments, 17 in lucid and 2 in voxt. Every in-page link the two themes
+# offered was inert, in both languages, on every page.
+#
+# Nothing catches that on its own: linkinator resolves `/page/#thing` by
+# requesting `/page/`, which is a 200, and axe has no rule for it. Hence the
+# second half of this script, which resolves fragments itself and fails the
+# build when one is dangling.
 
 from __future__ import annotations
 

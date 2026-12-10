@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""
-Reduce the built site to what the host should serve.
+"""Reduce the built site to what the host should serve."""
 
-- ssg writes sitemap.xml, rss.xml, news-sitemap.xml, robots.txt and
-  manifest.json into every page directory as well as the root; pages
-  link only the root copies, so the nested ones are removed, and the
-  news sitemap (which lists every page, the 404 page included, as news)
-  is removed everywhere. So is CNAME, a file only GitHub Pages read.
-- ssg's build internals (.meta/, .ssg/, .ssg-cache/ and
-  .ssg-plugin-cache.json) are removed: the host would serve them.
-- ssg's i18n step writes one sitemap per locale (sitemap-en.xml...);
-  post-build.py writes the one sitemap.xml with every language, so the
-  per-locale copies are removed.
-- The 404 page is published only as the root 404.html, marked noindex,
-  so /404/ is not a 200 page that search engines report as a soft 404,
-  and its item is dropped from the RSS, Atom and JSON feeds.
-
-Running it twice gives the same tree.
-
-Usage: prune-output.py <output-dir>
-"""
+# - ssg writes sitemap.xml, rss.xml, news-sitemap.xml, robots.txt and
+#   manifest.json into every page directory as well as the root; pages
+#   link only the root copies, so the nested ones are removed, and the
+#   news sitemap (which lists every page, the 404 page included, as news)
+#   is removed everywhere. So is CNAME, a file only GitHub Pages read.
+# - ssg's build internals (.meta/, .ssg/, .ssg-cache/ and
+#   .ssg-plugin-cache.json) are removed: the host would serve them.
+# - ssg's i18n step writes one sitemap per locale (sitemap-en.xml...);
+#   post-build.py writes the one sitemap.xml with every language, so the
+#   per-locale copies are removed.
+# - The 404 page is published only as the root 404.html, marked noindex,
+#   so /404/ is not a 200 page that search engines report as a soft 404,
+#   and its item is dropped from the RSS, Atom and JSON feeds.
+#
+# Running it twice gives the same tree.
+#
+# Usage: prune-output.py <output-dir>
 
 from __future__ import annotations
+
+USAGE = "Usage: prune-output.py <output-dir>"
 
 import json
 import re
@@ -111,7 +111,7 @@ def prune_feeds(out: Path) -> None:
 
 def main(argv: list[str]) -> None:
     if len(argv) != 2:
-        sys.exit(__doc__.strip().splitlines()[-1])
+        sys.exit(USAGE)
     out = Path(argv[1])
     removed = drop_nested_copies(out)
     publish_not_found(out)

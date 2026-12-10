@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Toolchain for this site. CI installs the same ssg release from its
+# checksummed archive (SSG_VERSION and SSG_SHA256 in
+# .github/workflows/*.yml); bump all of them together.
+[tools]
+"cargo:ssg" = "0.0.77"

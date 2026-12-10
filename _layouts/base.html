@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Specimen theme shell. Every brand string (name, logo, links, typeface
+     facts, copyright holder) comes from the front matter of each page, so the
+     layouts carry no site of their own. README.md lists the keys.
+     `no-js` is removed by theme-init.js. Until then, and forever if
+     scripting is unavailable, the stylesheet uses it to keep every
+     JavaScript-dependent affordance in a usable state. -->
+<html lang="{{language}}" dir="{{dir}}" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>{{title}}</title>
+
+    <!-- Same-origin policy, fonts included: the typefaces are served
+         from this origin. `img_origin` names the one extra host images
+         may come from; leave it empty and images are same-origin only. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               base-uri 'none';
+               object-src 'none';
+               script-src 'self';
+               style-src 'self';
+               img-src 'self' data: {{img_origin}};
+               font-src 'self';
+               connect-src 'self';
+               manifest-src 'self';
+               form-action 'self'"
+    />
+
+    {{!primary}}
+    {{!opengraph}}
+    {{!twitter}}
+    {{!apple}}
+    {{!microsoft}}
+
+    <!-- Open Graph consumers do not resolve relative paths: `banner` is an
+         absolute URL (1200 by 630), and `banner_local` a path on this
+         site, joined to its URL here. Set one of them. -->
+    {{#if banner}}<meta property="og:image" content="{{banner}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{title}}" />
+    <meta name="twitter:image" content="{{banner}}" />{{/if}}
+    {{#if banner_local}}<meta property="og:image" content="{{site_url}}{{banner_local}}" />
+    <meta property="og:image:alt" content="{{title}}" />
+    <meta name="twitter:image" content="{{site_url}}{{banner_local}}" />{{/if}}
+
+    <link rel="canonical" href="{{permalink}}" />
+
+    <link rel="alternate" type="application/rss+xml" title="{{name}} - RSS" href="{{site_path}}rss.xml" />
+    <link rel="manifest" href="{{site_path}}manifest.json" />
+    {{#if logo}}<link rel="icon" href="{{logo}}" type="{{logo_type}}" />{{/if}}
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- Native cross-document View Transitions. Browsers without support
+         ignore the hint and perform an ordinary navigation. -->
+    <meta name="view-transition" content="same-origin" />
+
+    <!-- Authored structured data; see README. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{site_url}}#website",
+            "url": "{{site_url}}",
+            "name": "{{name}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "publisher": { "@id": "{{site_url}}#author" }
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "{{site_url}}#typeface",
+            "name": "{{typeface_name}}",
+            "description": "{{typeface_description}}",
+            "creator": [
+              { "@type": "Person", "name": "{{typeface_designer}}" }{{#if typeface_designer_2}},
+              { "@type": "Person", "name": "{{typeface_designer_2}}" }{{/if}}
+            ],
+            "url": "{{site_url}}"
+          },
+          {
+            "@type": "{{org_type}}",
+            "@id": "{{site_url}}#author",
+            "name": "{{org_name}}",
+            "url": "{{org_url}}"{{#if org_same_as}},
+            "sameAs": ["{{org_same_as}}"]{{/if}}
+          },
+          {
+            "@type": "WebPage",
+            "@id": "{{permalink}}#webpage",
+            "url": "{{permalink}}",
+            "name": "{{title}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "isPartOf": { "@id": "{{site_url}}#website" },
+            "about": { "@id": "{{site_url}}#typeface" },
+            "author": { "@id": "{{site_url}}#author" },
+            "datePublished": "{{date}}"
+          }
+        ]
+      }
+    </script>
+
+    <!-- Skeletonic Stylus core, loaded before the theme stylesheet
+         so its @layer skeletonic.* blocks are declared first and the
+         theme wins every overlap. No apostrophes in head comments:
+         the ssg quality gate (0.0.69 to 0.0.77) reads one as an opening quote and
+         then pairs the wrong integrity value with theme-init.js. -->
+    <link rel="stylesheet" href="{{site_path}}skeletonic.min.css" />
+    <link rel="stylesheet" href="{{site_path}}styles.css" />
+    <!-- Up to three site stylesheets for the typeface on show: its
+         @font-face rules, and one that sets --font-specimen to its family
+         names. A browser downloads only the faces a page uses. Leave them
+         unset and the specimen renders in the system sans-serif. -->
+    {{#if font_css_1}}<link rel="stylesheet" href="{{font_css_1}}" />{{/if}}
+    {{#if font_css_2}}<link rel="stylesheet" href="{{font_css_2}}" />{{/if}}
+    {{#if font_css_3}}<link rel="stylesheet" href="{{font_css_3}}" />{{/if}}
+    <script src="{{site_path}}theme-init.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">{{label_skip}}</a>
+
+    {{> header}}
+
+    <main id="main">
+      {{#block "main"}}{{/block}}
+    </main>
+
+    {{> footer}}
+
+    <script src="{{site_path}}main.js" defer></script>
+  </body>
+</html>

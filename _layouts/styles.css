@@ -1755,6 +1755,7 @@
     --code-number: #000;
     --green-text: #000;
     --green: #333;
+
     color-scheme: light;
   }
 
@@ -1879,20 +1880,17 @@ footer a,
   min-width: 44px;
 }
 
-/* WCAG 2.4.11/2.4.12 Focus Not Obscured. The header is sticky, so scrolling
-   to a focused control - or to a fragment - can park it underneath. 6rem
-   clears this header at its tallest single row (68px) with room to spare. */
-html {
-  scroll-padding-top: 6rem;
-}
-
 /* Art-directed mobile hero.
    The desktop file is a tall portrait; on a phone it would run to roughly
    three screens of height and cost three times the bytes. A 3:2 crop is
    served below 64rem, and the reserved box has to match it or the swap
    shows up as layout shift. */
 @media (max-width: 64rem) {
-  .art-mobile-crop { aspect-ratio: 3 / 2; object-fit: cover; height: auto; }
+  .art-mobile-crop {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    height: auto;
+  }
 }
 
 /* Bilingual safety net.
@@ -1932,10 +1930,12 @@ html { scroll-padding-block-start: 5.5rem; }
 
 /* A consistent proportional rhythm below every heading level. */
 :where(h1, h2, h3, h4, h5, h6) { padding-block-end: 0.35em; }
+
 /* WCAG 2.5.5: a masthead link is at least 44px wide. "FAQ" and "Docs"
    are narrower than that as text, so the box grows and the word sits
    in its middle. Below 48rem the links are full-width rows already. */
 .topbar-link { min-inline-size: 2.75rem; }
+
 @media (min-width: 48.0625rem) {
   .topbar-links > li > .topbar-link { justify-content: center; }
 }
@@ -1970,6 +1970,7 @@ html { scroll-padding-block-start: 5.5rem; }
   --topbar-control-border: #5d6375;
   --topbar-control-fg: #fff;
 }
+
 #mode-toggle .visually-hidden {
   position: absolute;
   width: 1px;
@@ -1982,22 +1983,30 @@ html { scroll-padding-block-start: 5.5rem; }
   border: 0;
 }
 #mode-toggle .theme-icon { line-height: 1; }
-#mode-toggle .theme-icon::before { content: "🖥️"; font-size: 1.2rem; }
+
+#mode-toggle .theme-icon::before {
+  content: "🖥️";
+  font-size: 1.2rem;
+}
+
 :root[data-theme="light"] #mode-toggle.theme-toggle {
   border-color: #878d9b;
   background: #f3f4f6;
   color: #090a0f;
+
   --topbar-control-bg: #f3f4f6;
   --topbar-control-border: #878d9b;
   --topbar-control-fg: #090a0f;
 }
 :root[data-theme="light"] #mode-toggle .theme-icon::before { content: "☀️"; }
 :root[data-theme="dark"] #mode-toggle .theme-icon::before { content: "🌙"; }
+
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) #mode-toggle.theme-toggle {
     border-color: #878d9b;
     background: #f3f4f6;
     color: #090a0f;
+
     --topbar-control-bg: #f3f4f6;
     --topbar-control-border: #878d9b;
     --topbar-control-fg: #090a0f;
@@ -2008,6 +2017,7 @@ html { scroll-padding-block-start: 5.5rem; }
    A native <details> disclosure, so it opens without JavaScript; the
    summary takes the mode control's 44-pixel shape and colours. */
 .lang-menu { position: relative; }
+
 .lang-menu > summary {
   list-style: none;
   display: flex;
@@ -2026,10 +2036,12 @@ html { scroll-padding-block-start: 5.5rem; }
   cursor: pointer;
 }
 .lang-menu > summary::-webkit-details-marker { display: none; }
+
 .lang-menu > summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
 .lang-list {
   position: absolute;
   inset-inline-end: 0;
@@ -2043,6 +2055,7 @@ html { scroll-padding-block-start: 5.5rem; }
   border: 1px solid var(--line);
   border-radius: var(--radius-md, 0.75rem);
 }
+
 .lang-list a {
   display: block;
   min-height: 44px;
@@ -2051,14 +2064,24 @@ html { scroll-padding-block-start: 5.5rem; }
   color: var(--ink);
   text-decoration: none;
 }
+
 .lang-list a:hover,
-.lang-list a:focus-visible { background: var(--surface-soft); text-decoration: underline; }
-.lang-list a[aria-current] { font-weight: 700; text-decoration: underline; }
+.lang-list a:focus-visible {
+  background: var(--surface-soft);
+  text-decoration: underline;
+}
+
+.lang-list a[aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 :root[data-theme="light"] .lang-menu > summary {
   border-color: #878d9b;
   background: #f3f4f6;
   color: #090a0f;
 }
+
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .lang-menu > summary {
     border-color: #878d9b;
@@ -2073,6 +2096,7 @@ html { scroll-padding-block-start: 5.5rem; }
   place-items: center;
   min-height: 20rem;
 }
+
 .hero-logo {
   position: relative;
   z-index: 1;
@@ -2131,7 +2155,14 @@ html { scroll-padding-block-start: 5.5rem; }
 
 /* The footer credit stays a plain inline link; it follows the general
    `a` rules above so none of them comes after it. */
-.site-footer .footer-credit a { display: inline; min-width: 0; min-height: 0; padding: 0; margin: 0; white-space: nowrap; }
+.site-footer .footer-credit a {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  white-space: nowrap;
+}
 
 /* A link that is the entire content of its paragraph is a control, not a
    phrase inside a sentence, so 2.5.5's inline exception does not apply.

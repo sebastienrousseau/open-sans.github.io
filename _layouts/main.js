@@ -111,6 +111,74 @@
     }
   }
 
+  function bindHover(item, button, hover, openPanel, closePanel) {
+    /* Pointer users get the panel on hover as well. Only where hover is
+       a real capability and only on the wide layout: on touch, "hover"
+       is the first tap, and the drawer already exposes every panel. The
+       close is delayed so crossing the gap between button and panel does
+       not dismiss it (WCAG 1.4.13 hoverable). */
+    item.addEventListener("mouseenter", function () {
+      if (!canHover()) {
+        return;
+      }
+      window.clearTimeout(hover.timer);
+      if (!isExpanded(button)) {
+        hover.opened = true;
+        openPanel(item);
+      }
+    });
+    item.addEventListener("mouseleave", function () {
+      if (!canHover()) {
+        return;
+      }
+      hover.timer = window.setTimeout(function () {
+        hover.opened = false;
+        closePanel(item, false);
+      }, 200);
+    });
+  }
+
+  function bindPanel(item, openPanel, closePanel) {
+    var button = partsOf(item).button;
+    /* A panel the pointer opened is "pinned" by a click on its button
+       rather than closed by it: the visitor's intent was to keep what
+       hover had already shown, not to dismiss it. */
+    var hover = { timer: null, opened: false };
+
+    closePanel(item, false);
+
+    button.addEventListener("click", function () {
+      if (!isExpanded(button)) {
+        hover.opened = false;
+        openPanel(item);
+      } else if (hover.opened) {
+        hover.opened = false;
+      } else {
+        closePanel(item, false);
+      }
+    });
+
+    /* Escape closes only this panel and hands focus back to its button;
+       the outer drawer's own Escape handler is not triggered as well. */
+    item.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && isExpanded(button)) {
+        event.preventDefault();
+        event.stopPropagation();
+        closePanel(item, true);
+      }
+    });
+
+    /* Tabbing out of the item closes its panel, so focus never lands on
+       a control that is visually behind the next item's panel. */
+    item.addEventListener("focusout", function (event) {
+      if (!item.contains(event.relatedTarget)) {
+        closePanel(item, false);
+      }
+    });
+
+    bindHover(item, button, hover, openPanel, closePanel);
+  }
+
   /* Returns the function that closes every panel. */
   function initPanels() {
     var items = Array.prototype.slice.call(
@@ -165,74 +233,6 @@
     });
 
     return closeAll;
-  }
-
-  function bindPanel(item, openPanel, closePanel) {
-    var button = partsOf(item).button;
-    /* A panel the pointer opened is "pinned" by a click on its button
-       rather than closed by it: the visitor's intent was to keep what
-       hover had already shown, not to dismiss it. */
-    var hover = { timer: null, opened: false };
-
-    closePanel(item, false);
-
-    button.addEventListener("click", function () {
-      if (!isExpanded(button)) {
-        hover.opened = false;
-        openPanel(item);
-      } else if (hover.opened) {
-        hover.opened = false;
-      } else {
-        closePanel(item, false);
-      }
-    });
-
-    /* Escape closes only this panel and hands focus back to its button;
-       the outer drawer's own Escape handler is not triggered as well. */
-    item.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && isExpanded(button)) {
-        event.preventDefault();
-        event.stopPropagation();
-        closePanel(item, true);
-      }
-    });
-
-    /* Tabbing out of the item closes its panel, so focus never lands on
-       a control that is visually behind the next item's panel. */
-    item.addEventListener("focusout", function (event) {
-      if (!item.contains(event.relatedTarget)) {
-        closePanel(item, false);
-      }
-    });
-
-    bindHover(item, button, hover, openPanel, closePanel);
-  }
-
-  function bindHover(item, button, hover, openPanel, closePanel) {
-    /* Pointer users get the panel on hover as well. Only where hover is
-       a real capability and only on the wide layout: on touch, "hover"
-       is the first tap, and the drawer already exposes every panel. The
-       close is delayed so crossing the gap between button and panel does
-       not dismiss it (WCAG 1.4.13 hoverable). */
-    item.addEventListener("mouseenter", function () {
-      if (!canHover()) {
-        return;
-      }
-      window.clearTimeout(hover.timer);
-      if (!isExpanded(button)) {
-        hover.opened = true;
-        openPanel(item);
-      }
-    });
-    item.addEventListener("mouseleave", function () {
-      if (!canHover()) {
-        return;
-      }
-      hover.timer = window.setTimeout(function () {
-        hover.opened = false;
-        closePanel(item, false);
-      }, 200);
-    });
   }
 
   /* Re-opening the desktop layout must not leave the drawer or a panel

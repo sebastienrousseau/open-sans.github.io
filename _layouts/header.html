@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: MIT -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="{{site_path}}" rel="home">
+      {{#if logo}}<img class="brand-logo" src="{{logo}}" alt="{{label_home}}" width="32" height="32" />{{/if}}
+      <span class="brand-word"{{#if logo}} aria-hidden="true"{{/if}}>{{brand_lead}}{{#if brand_tail}}<span class="brand-dot"> {{brand_tail}}</span>{{/if}}</span>
+    </a>
+
+    <!-- Always present; skeletonic hides it from 64em up. -->
+    <button
+      class="topbar-toggle"
+      id="navToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >
+      <span class="visually-hidden">{{label_menu}}</span>
+      <span class="topbar-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="topbar-panel" id="navMenu">
+      <nav class="topbar-nav" aria-label="{{label_nav}}">
+        <!-- Up to four links. A link to a specimen in another script
+             sets nav_N_lang and nav_N_dir, so it is labelled in its own
+             script and language; nav_N_current marks the page shown. -->
+        <ul class="topbar-links">
+          {{#if nav_1_label}}<li>
+            <a class="topbar-link" href="{{nav_1_url}}"{{#if nav_1_lang}} hreflang="{{nav_1_lang}}" lang="{{nav_1_lang}}" dir="{{nav_1_dir}}"{{/if}}{{#if nav_1_current}} aria-current="page"{{/if}}>{{nav_1_label}}</a>
+          </li>{{/if}}
+          {{#if nav_2_label}}<li>
+            <a class="topbar-link" href="{{nav_2_url}}"{{#if nav_2_lang}} hreflang="{{nav_2_lang}}" lang="{{nav_2_lang}}" dir="{{nav_2_dir}}"{{/if}}{{#if nav_2_current}} aria-current="page"{{/if}}>{{nav_2_label}}</a>
+          </li>{{/if}}
+          {{#if nav_3_label}}<li>
+            <a class="topbar-link" href="{{nav_3_url}}"{{#if nav_3_lang}} hreflang="{{nav_3_lang}}" lang="{{nav_3_lang}}" dir="{{nav_3_dir}}"{{/if}}{{#if nav_3_current}} aria-current="page"{{/if}}>{{nav_3_label}}</a>
+          </li>{{/if}}
+          {{#if nav_4_label}}<li>
+            <a class="topbar-link" href="{{nav_4_url}}"{{#if nav_4_lang}} hreflang="{{nav_4_lang}}" lang="{{nav_4_lang}}" dir="{{nav_4_dir}}"{{/if}}{{#if nav_4_current}} aria-current="page"{{/if}}>{{nav_4_label}}</a>
+          </li>{{/if}}
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Search trigger slot: the generator puts its search button here.
+             Without it the button stays fixed over the mode control at
+             desktop widths. -->
+        <span data-ssg-search></span>
+
+        <!-- Icon swapped by CSS on [data-theme]; no scripted relabelling. -->
+        <button
+          class="theme-toggle"
+          id="mode-toggle"
+          type="button"
+          data-label-light="{{label_theme_light}}"
+          data-label-dark="{{label_theme_dark}}"
+        >
+          <span class="visually-hidden">{{label_theme}}</span>
+          <span class="visually-hidden" id="mode-state" data-label-system="{{label_theme_system}}">{{label_theme_system}}</span>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

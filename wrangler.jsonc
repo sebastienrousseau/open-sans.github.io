@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// Serves the site built into public/ from Cloudflare (Workers static
+// assets). The top level deploys a preview to workers.dev only; the
+// production environment also takes over open-sans.com.
+{
+  "name": "open-sans-preview",
+  "compatibility_date": "2026-11-30",
+  "main": "worker/notFound.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/404", "/404/"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "open-sans",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "open-sans.com/*", "zone_name": "open-sans.com" }
+      ]
+    }
+  }
+}

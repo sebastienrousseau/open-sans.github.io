@@ -1,0 +1,18 @@
+{{#extends "base"}}
+{{#block "main"}}
+<!-- SPDX-License-Identifier: MIT -->
+<!-- A prose page (licence, usage notes, about) under the same top bar. -->
+<section class="section">
+  <div class="container narrow stack">
+    <p class="eyebrow">{{eyebrow}}</p>
+    <h1>{{headline}}</h1>
+    <p class="lead">{{lead}}</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container narrow stack">
+    <div class="prose">{{!content}}</div>
+  </div>
+</section>
+{{/block}}

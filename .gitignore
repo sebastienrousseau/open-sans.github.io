@@ -123,3 +123,10 @@ ehthumbs.db
 lib-cov
 package-lock.json
 yarn.lock
+# Site build (make build) and tooling caches
+/public/
+/.build/
+.wrangler/
+__pycache__/
+.ruff_cache/
+.complexipy_cache/

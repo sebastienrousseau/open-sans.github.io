@@ -1,0 +1,31 @@
+# Site configuration for open-sans.com, built with `make build`.
+# The paths are relative to the repository root. The layouts in _layouts/
+# come from themes/specimen in ssg-themes.github.io
+# (`make theme-sync`); the brand (name, logo, links, typeface facts,
+# font stylesheets) is front matter in _posts/.
+
+site_name = "Open Sans"
+site_title = "Open Sans: a humanist sans-serif typeface specimen"
+site_description = "Open Sans is a humanist sans-serif typeface designed by Steve Matteson. See its ten weights and styles, then download the web fonts and stylesheets."
+base_url = "https://open-sans.com"
+language = "en-GB"
+
+content_dir = "_posts"
+template_dir = "_layouts"
+output_dir = "public"
+
+# Agentic discovery: /agents.txt, permissive because the site exists to
+# be read. No /.well-known/ai-plugin.json or mcp.json: they would name an
+# OpenAPI file, an MCP endpoint and a mailbox the site does not have.
+[agents]
+agents_txt = true
+ai_plugin = false
+
+[agents.mcp]
+enabled = false
+
+# Security headers in `_headers`, which Cloudflare Workers static assets
+# apply to every response (wrangler.jsonc serves public/). The per-page
+# CSP script hashes can only come from here; the zone adds the rest.
+[edge_headers]
+targets = ["netlify", "cloudflare"]

@@ -12,6 +12,9 @@ Cloudflare token. Retired paths: `/hebrew.html` to `/hebrew/`.
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `open-sans` is now `open-sans-site` and `open-sans-preview` is now
+  `open-sans-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route open-sans.com/*
   (2026-12-08: `wrangler.jsonc`; `npx wrangler@4.168.0 deploy --dry-run
   --env=production` read 122 files and exited cleanly)

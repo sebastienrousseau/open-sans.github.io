@@ -4,6 +4,9 @@
 
 ### Changed
 
+- The Cloudflare Workers say what they are: `open-sans` is now `open-sans-site` and
+  `open-sans-preview` is now `open-sans-site-preview`. The route and the site are
+  unchanged.
 - open-sans.com is built with ssg 0.0.77 from `_posts/` instead of
   hand-maintained HTML at the repository root. ssg is pinned in
   `mise.toml` and installed in CI from its release archive, checked

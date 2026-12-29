@@ -3,7 +3,7 @@
 // assets). The top level deploys a preview to workers.dev only; the
 // production environment also takes over open-sans.com.
 {
-  "name": "open-sans-preview",
+  "name": "open-sans-site-preview",
   "compatibility_date": "2026-11-30",
   "main": "worker/notFound.js",
   "assets": {
@@ -18,7 +18,7 @@
   "preview_urls": false,
   "env": {
     "production": {
-      "name": "open-sans",
+      "name": "open-sans-site",
       "workers_dev": false,
       "routes": [
         { "pattern": "open-sans.com/*", "zone_name": "open-sans.com" }

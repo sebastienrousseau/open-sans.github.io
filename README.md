@@ -86,9 +86,9 @@ images and nothing else outside the site.
 `public/`:
 
 - pull request: a `wrangler deploy --dry-run` of both Workers;
-- push to a `feat/**` branch: the `open-sans-preview` Worker on
+- push to a `feat/**` branch: the `open-sans-site-preview` Worker on
   workers.dev;
-- push to `main`: the `open-sans` Worker on the `open-sans.com/*` route.
+- push to `main`: the `open-sans-site` Worker on the `open-sans.com/*` route.
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull
 request and checks that `_layouts/` matches the theme at its pinned

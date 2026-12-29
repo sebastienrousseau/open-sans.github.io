@@ -2,7 +2,7 @@
 # Builds the site and deploys public/ to Cloudflare (Workers static assets).
 # - pull request: validate the config with a dry run, no credentials.
 # - push to a feat/** branch (or a manual run off main): deploy a
-#   preview to open-sans-preview on workers.dev only.
+#   preview to open-sans-site-preview on workers.dev only.
 # - push to main: deploy production, serving open-sans.com.
 name: Deploy Cloudflare
 
